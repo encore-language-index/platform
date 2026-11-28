@@ -1,3 +1,5 @@
+#ifndef ENCORE_UTF8_PATHS_H
+#define ENCORE_UTF8_PATHS_H
 /* Encore paths are UTF-8, independent of the Windows ANSI code page. */
 #ifdef _WIN32
 #include "windows_unicode.h"
@@ -51,3 +53,5 @@ static int encore_path_remove(const char *path) {
     return remove(path);
 #endif
 }
+
+#endif

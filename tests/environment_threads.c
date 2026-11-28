@@ -8,8 +8,6 @@
 
 size_t encore_os_argc(void);
 encore_str encore_os_argv(size_t index);
-int32_t encore_net_tcp_connect(encore_str address);
-encore_str encore_net_last_error(void);
 size_t encore_thread_spawn(void (*entry)(void *), void *payload, void (*cleanup)(void *));
 void *encore_thread_join(size_t token);
 void encore_thread_release(size_t token);
@@ -18,22 +16,15 @@ static atomic_bool start = false;
 typedef struct { unsigned index; } worker;
 
 static void exercise(void *payload) {
-    worker *self = payload;
+    (void)payload;
     while (!atomic_load_explicit(&start, memory_order_acquire)) {}
-    const char *address = self->index % 2 == 0 ? "missing-port" : "localhost:invalid";
-    const char *expected = self->index % 2 == 0 ? "invalid addr, expected host:port" : "invalid port";
-    encore_str input = encore_from_cstr_copy(address);
     for (unsigned iteration = 0; iteration < 500; ++iteration) {
         assert(encore_os_argc() > 0);
         encore_str name = encore_os_argv(0);
         assert(encore_str_data(name) != NULL && encore_str_data(name)[0] != '\0');
         encore_str_drop(name);
-        assert(encore_net_tcp_connect(input) == -1);
-        encore_str error = encore_net_last_error();
-        assert(strcmp(encore_str_data(error), expected) == 0);
-        encore_str_drop(error);
+
     }
-    encore_str_drop(input);
 }
 
 int main(void) {

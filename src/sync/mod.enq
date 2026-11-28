@@ -110,7 +110,6 @@ pub fn __payload_take[Value](token: usize) -> sending Value {
     }
 }
 
-pub extern fn encore_sync_http_lease_new(id: usize, action: u32) -> usize
 pub extern fn encore_sync_group_new(cancel: usize, receiver: usize, workers: usize, dropper: usize) -> usize
 pub extern fn encore_sync_group_add_sender(token: usize, sender: usize) -> bool
 pub extern fn encore_sync_group_take(token: usize) -> usize
